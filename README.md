@@ -11,3 +11,5 @@ V3.3: challenge reference panel, CSEP-PATH press-up bands (https://sport.com.inf
 V3.4: mobile bottom navigation, quick links, compact responsive cards and collapsible home and nutrition summaries. Existing data keys retained.
 
 V3.5: daily overview, activity sessions, calorie budget, collapsible panels. Existing storage retained. Device testing pending.
+
+V3.6: central profile, preferences, measurement log and graphs. Existing data retained; device testing required.
