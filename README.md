@@ -9,3 +9,5 @@ Upload all files including hidden .github folder if needed. Keep the same Pages 
 V3.3: challenge reference panel, CSEP-PATH press-up bands (https://sport.com.info/calculators/push-up-pull-up-standards-calculator/), plank study means (https://doi.org/10.3389/fspor.2025.1552365), distance entry conversion with canonical existing units, UK/world food search fallback and local cache. Other challenge norms remain unavailable; existing assessment references retained. Browser/device and live food service testing outstanding. Some legacy displays/calculators still use original units.
 
 V3.4: mobile bottom navigation, quick links, compact responsive cards and collapsible home and nutrition summaries. Existing data keys retained.
+
+V3.5: daily overview, activity sessions, calorie budget, collapsible panels. Existing storage retained. Device testing pending.
