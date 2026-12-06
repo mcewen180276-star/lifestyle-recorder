@@ -1,0 +1,7 @@
+# FitTogether V3.0
+Deploy all files to existing GitHub Pages repository. Back up first. Existing storage retained. New macro presets, kg strength calculator, HR formulas, pace conversion, assessment protocols and personal health overview. Age-specific comparison currently limited to CDC STEADI chair stand ages 60–94; other tests use personal progress or general resting HR range. No clinical diagnosis, cloud sync or scheduled notifications. Browser/device testing required.
+
+V3.1: visible challenge builder, collapsed assessment history, live demographic references for grip strength and STEADI chair stand. Other protocols retain personal comparisons.
+
+## V3.2 Personal Testing Edition
+Upload all files including hidden .github folder if needed. Keep the same Pages URL and export a backup first. Refresh the browser after deployment. New daily dashboard, nutrition donut and meal totals, custom foods, weekly review, CSV summary export and testing notebook. Assessment rendering error fixed. Chromium DOM smoke tests with simulated local storage passed class/activity saves, challenge category changes and save, grip reference and assessment save, nutrition chart rendering. Real device, persistent browser storage, backup restore and online services still need testing. Demographic benchmarks remain limited to grip and chair stand; other tests use personal comparisons. CSV is a summary, not a complete backup. No community connection or Android APK yet.
