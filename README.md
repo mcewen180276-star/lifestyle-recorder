@@ -13,3 +13,5 @@ V3.4: mobile bottom navigation, quick links, compact responsive cards and collap
 V3.5: daily overview, activity sessions, calorie budget, collapsible panels. Existing storage retained. Device testing pending.
 
 V3.6: central profile, preferences, measurement log and graphs. Existing data retained; device testing required.
+
+V3.7: drinks and alcohol logging, online lookup, optional exercise allowance, goal date projection. Presets are estimates; online lookup and device testing outstanding.
