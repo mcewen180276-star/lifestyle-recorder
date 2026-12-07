@@ -21,3 +21,5 @@ V3.8: direct Log hub, dedicated sleep/water/weight/notes, read-only Today, share
 V3.9: shared weight goal display across Goals, Challenges and Progress; header More menu; synchronous save feedback and short repeat-tap guard. Legacy goal records retained. Browser/device tests outstanding.
 
 V4.0: compact food diary, staged meal builder, editable food entries, favourite meals, camera scan and estimated portions. Device testing pending.
+
+V4.1: expanded generic estimated foods, fuzzy token search, UK aliases, cached product search and debounced online fallback. Existing scanner unchanged.
