@@ -15,3 +15,5 @@ V3.5: daily overview, activity sessions, calorie budget, collapsible panels. Exi
 V3.6: central profile, preferences, measurement log and graphs. Existing data retained; device testing required.
 
 V3.7: drinks and alcohol logging, online lookup, optional exercise allowance, goal date projection. Presets are estimates; online lookup and device testing outstanding.
+
+V3.8: direct Log hub, dedicated sleep/water/weight/notes, read-only Today, shared food/drink budget, conditional drink fields. Device testing outstanding.
