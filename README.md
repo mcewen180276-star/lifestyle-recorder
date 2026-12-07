@@ -17,3 +17,5 @@ V3.6: central profile, preferences, measurement log and graphs. Existing data re
 V3.7: drinks and alcohol logging, online lookup, optional exercise allowance, goal date projection. Presets are estimates; online lookup and device testing outstanding.
 
 V3.8: direct Log hub, dedicated sleep/water/weight/notes, read-only Today, shared food/drink budget, conditional drink fields. Device testing outstanding.
+
+V3.9: shared weight goal display across Goals, Challenges and Progress; header More menu; synchronous save feedback and short repeat-tap guard. Legacy goal records retained. Browser/device tests outstanding.
