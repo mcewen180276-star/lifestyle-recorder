@@ -23,3 +23,5 @@ V3.9: shared weight goal display across Goals, Challenges and Progress; header M
 V4.0: compact food diary, staged meal builder, editable food entries, favourite meals, camera scan and estimated portions. Device testing pending.
 
 V4.1: expanded generic estimated foods, fuzzy token search, UK aliases, cached product search and debounced online fallback. Existing scanner unchanged.
+
+V4.2.1: Gemini model discovery and selector, inline commit errors, separate post-save refresh, activity label normalization. Live API and device tests pending.
