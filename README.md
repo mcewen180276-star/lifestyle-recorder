@@ -25,3 +25,5 @@ V4.0: compact food diary, staged meal builder, editable food entries, favourite 
 V4.1: expanded generic estimated foods, fuzzy token search, UK aliases, cached product search and debounced online fallback. Existing scanner unchanged.
 
 V4.2.1: Gemini model discovery and selector, inline commit errors, separate post-save refresh, activity label normalization. Live API and device tests pending.
+
+V4.3: master calendar, exercise hub, dated editing and basic offline parser. Remote AI minimal thinking on supported Flash models. Calendar links to existing tracker pages; some legacy pages still default to today. Weight editing uses kg. Weekly/monthly challenge totals are period totals, not daily completions. Browser/device and live API tests outstanding.
