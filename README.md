@@ -29,3 +29,6 @@ V4.2.1: Gemini model discovery and selector, inline commit errors, separate post
 V4.3: master calendar, exercise hub, dated editing and basic offline parser. Remote AI minimal thinking on supported Flash models. Calendar links to existing tracker pages; some legacy pages still default to today. Weight editing uses kg. Weekly/monthly challenge totals are period totals, not daily completions. Browser/device and live API tests outstanding.
 
 V4.4: compact theme-aware header, diary and calendar styling; display preferences. Existing storage keys unchanged. Device testing pending.
+
+V4.5: grouped exercise history, period controls and previous readings. Existing storage retained. Phone testing pending.
+\nV4.5.1: Exercise landing replaced with grouped daily history; compact add chooser; back navigation; calendar retained in header. Existing storage unchanged. Device testing outstanding.
