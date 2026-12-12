@@ -32,3 +32,8 @@ V4.4: compact theme-aware header, diary and calendar styling; display preference
 
 V4.5: grouped exercise history, period controls and previous readings. Existing storage retained. Phone testing pending.
 \nV4.5.1: Exercise landing replaced with grouped daily history; compact add chooser; back navigation; calendar retained in header. Existing storage unchanged. Device testing outstanding.
+
+V4.6: profile-specific feature presets, configurable quick log, dashboard ordering, adaptive bottom navigation, simplified display, on-demand weekly report and previous local snapshot. Existing profiles default to all features. Visibility is not access control; some legacy subviews and mixed-category summaries still show combined data. AI save rejects disabled categories; AI review context is unchanged. No cloud backup, background reminders, group sharing, progressive challenges or onboarding wizard in this build. Browser/device testing required.
+
+## V4.7 Smart tracking
+Global recording date on logging pages; Today resets it. Date-aware recovery, photos and basic challenge logging. Smart tools from Quick log or Personalise: copy food/drinks and class sessions, search dated summaries, undo last saved profile state, export, assessment bests and seven-day weight averages. Checklist respects enabled features. Basic challenges can pause and repeat. Existing profile storage keys retained. Undo is a single whole-profile snapshot, not a recycle bin. Advanced challenge schedules, bulk editing, full duplicate detection and Health Connect remain future work. AI date context is advisory; review dates before saving. Browser/device testing required.
