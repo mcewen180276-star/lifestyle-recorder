@@ -37,3 +37,6 @@ V4.6: profile-specific feature presets, configurable quick log, dashboard orderi
 
 ## V4.7 Smart tracking
 Global recording date on logging pages; Today resets it. Date-aware recovery, photos and basic challenge logging. Smart tools from Quick log or Personalise: copy food/drinks and class sessions, search dated summaries, undo last saved profile state, export, assessment bests and seven-day weight averages. Checklist respects enabled features. Basic challenges can pause and repeat. Existing profile storage keys retained. Undo is a single whole-profile snapshot, not a recycle bin. Advanced challenge schedules, bulk editing, full duplicate detection and Health Connect remain future work. AI date context is advisory; review dates before saving. Browser/device testing required.
+
+## V4.8
+Adds optional setup presets, record manager with recoverable deletion for supported arrays, CSV export and weekly comparisons. JSON profile backup remains the Android migration format. Existing storage keys retained. PIN, advanced challenge schedules, global duplicate detection, maintenance automation and native Android features remain pending. Record manager edits selected fields only; linked class dates are updated but derived calorie values may require correction in original screens.
