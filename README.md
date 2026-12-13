@@ -44,3 +44,5 @@ Adds optional setup presets, record manager with recoverable deletion for suppor
 V4.8.1: body fat tracker, goals, trends, optional same-day weight, profile preferences, CSV and recycle bin; same-page scroll restoration and removal of forced save scrolling.
 
 V4.9: profile-derived energy estimates, HR zones, body fat reference bands, ratios and summary. Existing data unchanged.
+
+V4.9.1: compact expandable sections, short previews where available, expand/collapse all, per-profile in-session section state, and print expansion. Existing storage unchanged.
