@@ -42,3 +42,5 @@ Global recording date on logging pages; Today resets it. Date-aware recovery, ph
 Adds optional setup presets, record manager with recoverable deletion for supported arrays, CSV export and weekly comparisons. JSON profile backup remains the Android migration format. Existing storage keys retained. PIN, advanced challenge schedules, global duplicate detection, maintenance automation and native Android features remain pending. Record manager edits selected fields only; linked class dates are updated but derived calorie values may require correction in original screens.
 
 V4.8.1: body fat tracker, goals, trends, optional same-day weight, profile preferences, CSV and recycle bin; same-page scroll restoration and removal of forced save scrolling.
+
+V4.9: profile-derived energy estimates, HR zones, body fat reference bands, ratios and summary. Existing data unchanged.
