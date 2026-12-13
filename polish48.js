@@ -1,5 +1,5 @@
 // Final polish: profile-local tools, no storage migration.
-const arrays48=()=>({weights:d.weights,foods:d.foods,journal:d.journal,classes:classes(),activities:entries(),measurements:d.measure25||[],assessments:assessments26()});
+const arrays48=()=>({weights:d.weights,foods:d.foods,journal:d.journal,classes:classes(),activities:entries(),measurements:d.measure25||[],assessments:assessments26(),bodyfat:fatRows481()});
 function setup48(){return card('Set up your FitTogether', '<p>Choose a starting layout. You can change every feature later; existing records are kept.</p>'+Object.keys(presets46).map(n=>btn(n,`finishSetup48(${JSON.stringify(n).replace(/"/g,'&quot;')})`)).join('')+btn('Keep current settings','finishSetup48()'))}
 function finishSetup48(n){if(presets46[n])config46().enabled=[...presets46[n]];d.setup48=true;save();show('Personalise')}
 function export48(){let rows=[['Tracker','Date','Record']];for(let [k,a] of Object.entries(arrays48()))for(let x of a)rows.push([k,x.date||'',JSON.stringify(x)]);let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='FitTogether-records.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}

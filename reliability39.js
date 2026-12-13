@@ -7,7 +7,7 @@ const menu39=mobile34Menu;mobile34Menu=function(i){menu39(i);$('mobile34menu').c
 const show39=show;show=function(p){show39(p);if(['Challenges','Goals','Progress','Weight goals'].includes(p))$('main').insertAdjacentHTML('afterbegin',sharedGoals39());};
 let action39=null,lastSave39=0,toastTimer39;
 function toast39(message){let t=$('toast39');t.textContent=message;t.hidden=false;clearTimeout(toastTimer39);toastTimer39=setTimeout(()=>t.hidden=true,2800)}
-const save39=save;save=function(){try{save39();if(action39){action39.saved=true;lastSave39=Date.now();toast39('Saved successfully');requestAnimationFrame(()=>window.scrollTo({top:0,behavior:'instant'}))}}catch(err){toast39('Could not save. Please check storage and try again.');throw err}};
+const save39=save;save=function(){try{save39();if(action39){action39.saved=true;lastSave39=Date.now();toast39('Saved successfully')}}catch(err){toast39('Could not save. Please check storage and try again.');throw err}};
 function start39(ev){let target=ev.target.closest?.('button,input,select,textarea');if(!target&&ev.type!=='submit')return;if(ev.type==='click'&&target?.tagName==='BUTTON'&&target.closest('main')&&Date.now()-lastSave39<1000){ev.preventDefault();ev.stopImmediatePropagation();return}if(ev.type==='submit'&&Date.now()-lastSave39<1000){ev.preventDefault();ev.stopImmediatePropagation();return}let a={saved:false};action39=a;setTimeout(()=>{if(action39===a)action39=null},0)}
 for(let type of ['click','submit','change'])document.addEventListener(type,start39,true);
 $('toast39').hidden=true;
