@@ -1,0 +1,2 @@
+FitTogether web V5.0
+Upload all files to the existing web repository, retaining the same origin and path. Export a backup first. Existing localStorage keys are unchanged. Native health sync and native encrypted automatic backup are not available in the browser; use manual JSON export and store privately. Manual sleep duration is recorded, not stage-derived actual sleep. Browser runtime testing is still required.
