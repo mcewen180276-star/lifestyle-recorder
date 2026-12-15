@@ -1,3 +1,4 @@
+function ftDuration134(v){if(v==null||!Number.isFinite(Number(v)))return "—";let m=Math.max(0,Math.round(Number(v)));return Math.floor(m/60)+"h "+m%60+"m";}
 (()=>{
 let pending=null, current='Home';window.ftFullSync131=true;
 const base=show, hcResult=window.ftHealthResult, sdResult=window.ftSamsungResult;

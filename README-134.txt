@@ -1,0 +1,1 @@
+Recipe finder: 12 offline recipes, estimated nutrition, meal draft integration, ingredient filters, favourites and shopping list. Online search opens external search; no verified online nutrition import. Existing storage keys unchanged. Android: overlay existing repository; retain other files and signing secrets. Export backup first. Live device testing required.
