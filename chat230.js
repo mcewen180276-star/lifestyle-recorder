@@ -31,7 +31,7 @@ let state=null;
 function alive(s){return state===s&&s.isActive()&&!!$('ftChatPanel')}
 function close(){if(state){clearTimeout(state.timer);state=null}}
 function status(s,text){if(alive(s))$('ftChatStatus').textContent=text}
-function errorText(e){let v=String(e?.message||e);return /permission|insufficient|denied/i.test(v)?'Messages are unavailable. Check your membership and that the V2.3 Firebase rules have been published.':/fetch|network|offline/i.test(v)?'Connection unavailable. Try again when online.':v}
+function errorText(e){let v=String(e?.message||e);return /permission|insufficient|denied/i.test(v)?'Messages are unavailable. Check your membership and that the current Firebase rules have been published.':/fetch|network|offline/i.test(v)?'Connection unavailable. Try again when online.':v}
 function controls(s){
   if(!alive(s))return;
   for(const id of ['ftChatSend','ftChatRefresh','ftChatOlder','ftChatRecent','ftChatBody','ftChatKind']){const el=$(id);if(el)el.disabled=s.sending||((id==='ftChatSend'||id==='ftChatRefresh'||id==='ftChatOlder'||id==='ftChatRecent')&&s.loading)||(id==='ftChatOlder'&&!s.more)||(id==='ftChatRecent'&&!s.cursor)}
@@ -73,7 +73,7 @@ async function load(s,cursor=null,manual=true){
     if(!cursor&&!document.hidden&&rows[0])root.FTConnect?.markRead('group:'+s.gid,rows[0].createdAt);
     status(s,'Updated '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}));
     return true;
-  }catch(e){status(s,errorText(e));return false}
+  }catch(e){if(alive(s)&&e.code===403){s.rows=[];s.more=false;render(s,true);$('ftChatList').textContent='This conversation is no longer available.';}status(s,errorText(e));return false}
   finally{s.loading=false;controls(s);schedule(s)}
 }
 async function send(){
@@ -111,6 +111,7 @@ function back(){const s=state;if(!s||!alive(s))return;const draft=$('ftChatBody'
 function open(opts){
   close();const s=state={...opts,rows:[],cursor:null,more:false,loading:false,sending:false,pending:null,renderKey:null,timer:null};
   opts.shell('<section id="ftChatPanel"><div class="ftChatBar"><button type="button" onclick="FTGroupChat.back()">← Group</button><button type="button" id="ftChatRefresh" onclick="FTGroupChat.refresh()">Refresh</button></div><h3>'+esc(opts.name)+' · Messages</h3><p class="ftChatHint">Visible to members of this group. Your private health log is not shared. Messages are not end-to-end encrypted.</p><p id="ftChatStatus" role="status" aria-live="polite">Loading messages…</p><div class="ftChatBar"><button id="ftChatOlder" type="button" onclick="FTGroupChat.older()" disabled>Older messages</button><small id="ftChatPage">Latest messages</small><button id="ftChatRecent" type="button" onclick="FTGroupChat.recent()" disabled>Latest</button></div><div id="ftChatList" class="ftChatList" aria-label="Group messages"></div><label for="ftChatBody">Message</label>'+(opts.admin?'<select id="ftChatKind" aria-label="Message type"><option value="message">Group message</option><option value="announcement">Admin announcement</option></select>':'')+'<textarea id="ftChatBody" rows="3" maxlength="'+MAX+'" oninput="FTGroupChat.input()" placeholder="Share an update or some encouragement"></textarea><div class="ftChatBar"><small id="ftChatCount">0 / '+MAX+'</small><button type="button" id="ftChatSend" onclick="FTGroupChat.send()">Send message</button></div></section>');
+  if(opts.draft&&$('ftChatBody')){$('ftChatBody').value=String(opts.draft).slice(0,MAX);controls(s);}
   return load(s);
 }
 root.FTGroupChat={open,close,back,send,remove,input:()=>state&&controls(state),refresh:()=>state&&load(state,state.cursor),older:()=>state?.more&&state.rows.length&&load(state,state.rows[state.rows.length-1]),recent:()=>state&&load(state,null)};
