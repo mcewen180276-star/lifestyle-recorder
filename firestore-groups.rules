@@ -1,0 +1,103 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  function signed() { return request.auth != null; }
+  function member(g) { return signed() && exists(/databases/$(database)/documents/groups/$(g)/members/$(request.auth.uid)); }
+  function owner(g) { return signed() && get(/databases/$(database)/documents/groups/$(g)).data.owner == request.auth.uid; }
+  match /users/{uid}/{document=**} { allow read, write: if signed() && request.auth.uid == uid; }
+  match /groups/{g} {
+   allow get: if member(g);
+   allow create: if signed() && g.matches('[a-f0-9]{32}') && request.resource.data.keys().hasOnly(['name','owner']) && request.resource.data.owner == request.auth.uid && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 80;
+   match /members/{uid} {
+    allow read: if member(g);
+    allow create: if signed() && request.auth.uid == uid && existsAfter(/databases/$(database)/documents/groups/$(g)) && request.resource.data.keys().hasOnly(['display']) && request.resource.data.display is string && request.resource.data.display.size() > 0 && request.resource.data.display.size() <= 60;
+    allow delete: if signed() && (request.auth.uid == uid || owner(g)) && uid != get(/databases/$(database)/documents/groups/$(g)).data.owner;
+   }
+   // V2.3 group communication. No access to another member's personal profile.
+   match /messages/{m} {
+    allow get: if member(g);
+    allow list: if member(g) && request.query.limit <= 30;
+    allow create: if member(g) && m.matches('[a-f0-9]{32}')
+      && request.resource.data.keys().hasOnly(['author','display','body','kind','createdAt'])
+      && request.resource.data.keys().hasAll(['author','display','body','kind','createdAt'])
+      && request.resource.data.author == request.auth.uid
+      && request.resource.data.display is string
+      && request.resource.data.display == get(/databases/$(database)/documents/groups/$(g)/members/$(request.auth.uid)).data.display
+      && request.resource.data.body is string
+      && request.resource.data.body.size() > 0 && request.resource.data.body.size() <= 1000
+      && (request.resource.data.kind == 'message' || (request.resource.data.kind == 'announcement' && owner(g)))
+      && request.resource.data.createdAt == request.time;
+    allow delete: if member(g) && (resource.data.author == request.auth.uid || owner(g));
+   }
+   match /challenges/{c} {
+    allow read: if member(g);
+    allow create: if owner(g) && request.resource.data.keys().hasOnly(['name','target','unit','frequency','ranking']) && request.resource.data.name is string && request.resource.data.name.size() <= 80 && request.resource.data.target is number && request.resource.data.target > 0 && request.resource.data.target <= 1000000000 && request.resource.data.unit in ['reps','minutes','seconds','steps','miles','km','completions','lb lost','kg lost'] && request.resource.data.frequency in ['daily','weekly','monthly'] && request.resource.data.ranking in ['yes','no'];
+    match /results/{r} {
+     allow read: if member(g);
+     allow create, update: if member(g) && exists(/databases/$(database)/documents/groups/$(g)/challenges/$(c)) && request.resource.data.keys().hasOnly(['member','period','amount','note']) && request.resource.data.member == request.auth.uid && request.resource.data.period is string && request.resource.data.period.matches('[0-9]{4}-[0-9]{2}(-[0-9]{2})?') && r == request.auth.uid + '_' + request.resource.data.period && request.resource.data.amount is number && request.resource.data.amount >= 0 && request.resource.data.amount <= 1000000000 && request.resource.data.note is string && request.resource.data.note.size() <= 200;
+    }
+   }
+  }
+  // Social identity: public to authenticated exact lookups only, no health data.
+  function socialUid(u) { return u is string && u.matches('[A-Za-z0-9_-]{1,128}'); }
+  function socialHandle(h) { return h is string && h.matches('[a-z0-9_]{3,24}'); }
+  function socialProfile(u) { return /databases/$(database)/documents/socialProfiles/$(u); }
+  function handlePath(h) { return /databases/$(database)/documents/socialHandles/$(h); }
+  function requestPath(r) { return /databases/$(database)/documents/friendRequests/$(r); }
+  function blocked(a,b) {
+   return exists(/databases/$(database)/documents/socialBlocks/$(a)/people/$(b)) || exists(/databases/$(database)/documents/socialBlocks/$(b)/people/$(a));
+  }
+  function participant(d) { return signed() && (request.auth.uid == d.sender || request.auth.uid == d.recipient); }
+  function requestShape(d,r) {
+   return d.keys().hasAll(['sender','recipient','status','thread']) && d.keys().hasOnly(['sender','recipient','status','thread'])
+    && socialUid(d.sender) && socialUid(d.recipient) && d.sender != d.recipient && r == d.sender + '~' + d.recipient
+    && d.thread is string && d.thread.matches('[a-f0-9]{32}');
+  }
+  function canChat(r,t) {
+   let d = get(requestPath(r)).data;
+   return signed() && participant(d) && d.status == 'accepted' && d.thread == t && !blocked(d.sender,d.recipient);
+  }
+  match /socialProfiles/{u} {
+   allow get: if signed();
+   allow create: if signed() && request.auth.uid == u && socialUid(u)
+    && request.resource.data.keys().hasOnly(['handle']) && socialHandle(request.resource.data.handle)
+    && getAfter(handlePath(request.resource.data.handle)).data.uid == u;
+  }
+  match /socialHandles/{h} {
+   allow get: if signed();
+   allow create: if signed() && socialHandle(h) && request.resource.data.keys().hasOnly(['uid'])
+    && request.resource.data.uid == request.auth.uid && socialUid(request.auth.uid)
+    && getAfter(socialProfile(request.auth.uid)).data.handle == h;
+  }
+  match /socialBlocks/{u}/people/{other} {
+   allow read: if signed() && request.auth.uid == u;
+   allow create: if signed() && request.auth.uid == u && socialUid(other) && other != u
+    && request.resource.data.keys().hasOnly(['handle']) && socialHandle(request.resource.data.handle)
+    && get(socialProfile(other)).data.handle == request.resource.data.handle;
+   allow delete: if signed() && request.auth.uid == u;
+  }
+  match /friendRequests/{r} {
+   allow get: if participant(resource.data);
+   allow list: if participant(resource.data) && request.query.limit <= 100;
+   allow create: if signed() && requestShape(request.resource.data,r)
+    && request.resource.data.sender == request.auth.uid && request.resource.data.status == 'pending'
+    && exists(socialProfile(request.auth.uid)) && exists(socialProfile(request.resource.data.recipient))
+    && !blocked(request.resource.data.sender,request.resource.data.recipient)
+    && !existsAfter(requestPath(request.resource.data.recipient + '~' + request.resource.data.sender));
+   allow update: if signed() && request.auth.uid == resource.data.recipient && resource.data.status == 'pending'
+    && request.resource.data.status == 'accepted' && requestShape(request.resource.data,r)
+    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+    && !blocked(resource.data.sender,resource.data.recipient);
+   allow delete: if participant(resource.data);
+   match /threads/{t}/messages/{m} {
+    allow get: if canChat(r,t);
+    allow list: if canChat(r,t) && request.query.limit <= 30;
+    allow create: if canChat(r,t) && m.matches('[a-f0-9]{32}')
+     && request.resource.data.keys().hasAll(['author','body','createdAt']) && request.resource.data.keys().hasOnly(['author','body','createdAt'])
+     && request.resource.data.author == request.auth.uid && request.resource.data.body is string
+     && request.resource.data.body.size() > 0 && request.resource.data.body.size() <= 1000
+     && request.resource.data.createdAt == request.time;
+   }
+  }
+ }
+}

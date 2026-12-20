@@ -1,0 +1,5 @@
+FitTogether Friends & Messaging — Android 2.3.1 / Web 7.2.1
+Publish the complete firestore-groups.rules in the existing Firebase project before testing. Keep previous rules for rollback.
+More > Friends & private messages. Choose a permanent unique username (3–24 lowercase letters, digits or underscores), search exact username, send request, recipient accepts. Messages accessible to both accepted friends only. Block/remove ends access to the conversation; stored messages are not deleted. Reconnecting creates a new thread.
+QR is generated locally: Android QR encodes username text, web QR encodes a link to the current web app. No camera scanner built in; use device camera/QR reader. In-app unread indicators refresh on the open Friends screen, per device; no background push. Up to 100 incoming and 100 outgoing requests shown, paged 20 at a time. Private messages are not end-to-end encrypted. Personal health storage and existing group features are unchanged.
+Android: upload patch into existing repo, preserve signing, install over previous APK. Web: upload to existing Pages repo. Test using dummy accounts before inviting real users.

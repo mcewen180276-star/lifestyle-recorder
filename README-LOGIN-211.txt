@@ -1,0 +1,1 @@
+Login update: Show/Hide for cloud account passwords and passphrases; account confirmation; email retained after failed sign-in; clearer network errors. Existing cloud protocol and storage unchanged. No persistent credential storage or biometric unlock added.
