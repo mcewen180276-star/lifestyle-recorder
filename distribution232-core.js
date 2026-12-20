@@ -30,7 +30,7 @@ function decodeRelease(repo,data){
  const tag=String(data.tag_name), expected='https://github.com/'+repo+'/releases/download/'+tag+'/'+ASSET;
  const asset=(Array.isArray(data.assets)?data.assets:[]).find(a=>a.name===ASSET&&a.state==='uploaded'&&a.browser_download_url===expected&&Number.isSafeInteger(a.size)&&a.size>0);
  if(!asset)throw Error('The latest release does not contain the signed Android download.');
- return Object.freeze({version:version(tag.slice(8)).join('.'),url:expected,size:asset.size});
+ return Object.freeze({version:version(tag.slice(8)).join('.'),url:expected,size:asset.size,notes:typeof data.body==='string'?data.body.slice(0,6000):'',published:Number.isFinite(Date.parse(data.published_at))?new Date(data.published_at).toISOString():''});
 }
 function selectLatest(repo,rows){
  if(!Array.isArray(rows))throw Error('Unexpected update service response.');

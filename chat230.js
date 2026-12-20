@@ -70,6 +70,7 @@ async function load(s,cursor=null,manual=true){
     const changedPage=(s.cursor?.id||'')!==(cursor?.id||'');
     s.cursor=cursor;s.rows=rows;s.more=rows.length===PAGE;
     render(s,changedPage);
+    if(!cursor&&!document.hidden&&rows[0])root.FTConnect?.markRead('group:'+s.gid,rows[0].createdAt);
     status(s,'Updated '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}));
     return true;
   }catch(e){status(s,errorText(e));return false}
