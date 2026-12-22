@@ -1,10 +1,10 @@
 /* Share FitTogether / Android update checks. Keeps the existing app origin and storage untouched. */
 (function(root){
 'use strict';
-const C=root.FTDistributionCore, cfg=root.FTReleaseConfig||{}, repo=C.repository(cfg.androidRepository), native=location.hostname==='appassets.androidplatform.net', current='2.5.1';
+const C=root.FTDistributionCore, cfg=root.FTReleaseConfig||{}, repo=C.repository(cfg.androidRepository), native=location.hostname==='appassets.androidplatform.net', current='2.6.0';
 const $=id=>document.getElementById(id), html=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let dismissed='';try{dismissed=JSON.parse(localStorage.getItem('ftUpdateLater240')||'null')}catch{};let state='Not checked yet.', latest=null, running=null, lastCheck=0,lastSuccess=0,failed=false, page='Home';
-const changes=['Android: optional free background notifications without a paid server.','Choose 15, 30 or 60 minute background checks; Android may delay them.','Notification status, quiet hours and conversation mutes.','Existing group management, personal data and automatic signed updates are retained.'];
+const changes=['Automatic profile-based maintenance calorie estimate when no saved target exists.','Section-specific history with date filters, search and record editing.','Seven-day review and trend summaries.','Free notifications, signed updates, sync and backups retained.'];
 const localNotes=()=>'<ul>'+changes.map(t=>'<li>'+html(t)+'</li>').join('')+'</ul>';
 const newer=()=>native&&latest&&C.compare(latest.version,current)>0;
 function invitation(handle=''){return C.shareURL(cfg,location,handle)}
@@ -43,7 +43,7 @@ function renderMore(){
  const link=invitation(), releases=C.releaseURL(repo);
  let content='<div class="ftDistRow"><button type="button" onclick="FTDistribution.share()">Share FitTogether</button>'+(link?'<a class="ftDistLink" href="'+html(link)+'">Download &amp; getting started</a>':'')+'</div>';
  if(native)content+='<p><strong>Installed: V'+current+'</strong></p><details><summary>What’s new in this version</summary>'+localNotes()+'</details><p id="ftReleaseStatus" role="status">'+html(state)+'</p><div id="ftReleaseDetails"></div><div class="ftDistRow"><button type="button" onclick="FTDistribution.check(true)">Check for updates</button><a class="ftDistLink" id="ftReleaseDownload" hidden>Download update</a></div>'+(releases?'<a href="'+html(releases)+'">View published versions</a>':'')+'<p class="muted">Download opens in your browser. Install over the current app, not by uninstalling.</p>';
- else content+='<p><strong>Web app V7.4.1</strong></p><details><summary>What’s new</summary>'+localNotes()+'</details><p class="muted">Refresh this page to get a published web update.</p>';
+ else content+='<p><strong>Web app V7.5.0</strong></p><details><summary>What’s new</summary>'+localNotes()+'</details><p class="muted">Refresh this page to get a published web update.</p>';
  $('main')?.insertAdjacentHTML('beforeend',card('Share & app updates',content));renderStatus();
 }
 const base=show;show=function(p){page=p;base(p);if(p==='More centre')renderMore();else if(p==='Home')renderStatus()};
